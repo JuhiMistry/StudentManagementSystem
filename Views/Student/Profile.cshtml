@@ -1,0 +1,183 @@
+@model StudentManagementSystem.Models.Student
+@{
+    ViewData["Title"] = "My Profile";
+}
+
+<div class="row mb-4">
+    <div class="col-12">
+        <h1 class="page-title">
+            <i class="fas fa-user me-3"></i>
+            My Profile
+        </h1>
+        <p class="text-muted">View and manage your personal information</p>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body text-center">
+                <div class="avatar bg-primary rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center" style="width: 100px; height: 100px;">
+                    <i class="fas fa-user fa-3x text-white"></i>
+                </div>
+                <h4 class="fw-bold">@Model.User.FirstName @Model.User.LastName</h4>
+                <p class="text-muted mb-2">@Model.User.Role</p>
+                <span class="badge bg-primary">@Model.StudentId</span>
+            </div>
+        </div>
+        
+        <div class="card mt-3">
+            <div class="card-header bg-success text-white">
+                <h6 class="mb-0">
+                    <i class="fas fa-chart-bar me-2"></i>
+                    Quick Stats
+                </h6>
+            </div>
+            <div class="card-body">
+                <div class="row text-center">
+                    <div class="col-12 mb-3">
+                        <h5 class="text-primary">@Model.Enrollments.Count</h5>
+                        <small class="text-muted">Enrolled Courses</small>
+                    </div>
+                    <div class="col-12 mb-3">
+                        <h5 class="text-success">@Model.Grades.Count</h5>
+                        <small class="text-muted">Total Grades</small>
+                    </div>
+                    <div class="col-12">
+                        <h5 class="text-info">@Model.EnrollmentDate.ToString("yyyy")</h5>
+                        <small class="text-muted">Enrollment Year</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">Personal Information</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Student ID</label>
+                            <p class="form-control-plaintext">@Model.StudentId</p>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">First Name</label>
+                            <p class="form-control-plaintext">@Model.User.FirstName</p>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Last Name</label>
+                            <p class="form-control-plaintext">@Model.User.LastName</p>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Email</label>
+                            <p class="form-control-plaintext">@Model.User.Email</p>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Username</label>
+                            <p class="form-control-plaintext">@Model.User.Username</p>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Class</label>
+                            <p class="form-control-plaintext">@Model.Class</p>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Section</label>
+                            <p class="form-control-plaintext">@Model.Section</p>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Date of Birth</label>
+                            <p class="form-control-plaintext">@Model.DateOfBirth.ToString("MMMM dd, yyyy")</p>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Phone</label>
+                            <p class="form-control-plaintext">@Model.Phone</p>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Enrollment Date</label>
+                            <p class="form-control-plaintext">@Model.EnrollmentDate.ToString("MMMM dd, yyyy")</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-12">
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Address</label>
+                            <p class="form-control-plaintext">@Model.Address</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card mt-3">
+            <div class="card-header bg-info text-white">
+                <h6 class="mb-0">
+                    <i class="fas fa-book me-2"></i>
+                    Enrolled Courses (@Model.Enrollments.Count(e => e.Status == "Active"))
+                </h6>
+            </div>
+            <div class="card-body">
+                @if (Model.Enrollments.Any(e => e.Status == "Active"))
+                {
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Course Code</th>
+                                    <th>Course Name</th>
+                                    <th>Credits</th>
+                                    <th>Teacher</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var enrollment in Model.Enrollments.Where(e => e.Status == "Active"))
+                                {
+                                    <tr>
+                                        <td>
+                                            <span class="badge bg-info">@enrollment.Course.CourseCode</span>
+                                        </td>
+                                        <td class="fw-bold">@enrollment.Course.CourseName</td>
+                                        <td>
+                                            <span class="badge bg-warning text-dark">@enrollment.Course.Credits Credits</span>
+                                        </td>
+                                        <td>
+                                            <div class="d-flex align-items-center">
+                                                <div class="avatar bg-success bg-opacity-10 rounded-circle me-2 d-flex align-items-center justify-content-center" style="width: 30px; height: 30px;">
+                                                    <i class="fas fa-chalkboard-teacher text-success"></i>
+                                                </div>
+                                                <div>
+                                                    <div class="fw-bold">@enrollment.Course.Teacher.User.FirstName @enrollment.Course.Teacher.User.LastName</div>
+                                                    <small class="text-muted">@enrollment.Course.Teacher.Department</small>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <span class="badge bg-success">@enrollment.Status</span>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+                else
+                {
+                    <div class="text-center py-4">
+                        <i class="fas fa-book fa-3x text-muted mb-3"></i>
+                        <h6 class="text-muted">No Active Enrollments</h6>
+                        <p class="text-muted">You are not currently enrolled in any courses.</p>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

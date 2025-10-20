@@ -1,0 +1,165 @@
+@model StudentManagementSystem.Models.Teacher
+@{
+    ViewData["Title"] = "Teacher Details";
+}
+
+<div class="row mb-4">
+    <div class="col-12">
+        <h1 class="page-title">
+            <i class="fas fa-chalkboard-teacher me-3"></i>
+            Teacher Details
+        </h1>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="@Url.Action("Dashboard")">Dashboard</a></li>
+                <li class="breadcrumb-item"><a href="@Url.Action("Teachers")">Teachers</a></li>
+                <li class="breadcrumb-item active">@Model.User.FirstName @Model.User.LastName</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-info-circle me-2"></i>
+                    Personal Information
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <table class="table table-borderless">
+                            <tr>
+                                <td class="fw-bold">Teacher ID:</td>
+                                <td><span class="badge bg-success">@Model.TeacherId</span></td>
+                            </tr>
+                            <tr>
+                                <td class="fw-bold">Full Name:</td>
+                                <td>@Model.User.FirstName @Model.User.LastName</td>
+                            </tr>
+                            <tr>
+                                <td class="fw-bold">Email:</td>
+                                <td>@Model.User.Email</td>
+                            </tr>
+                            <tr>
+                                <td class="fw-bold">Department:</td>
+                                <td><span class="badge bg-info">@Model.Department</span></td>
+                            </tr>
+                        </table>
+                    </div>
+                    <div class="col-md-6">
+                        <table class="table table-borderless">
+                            <tr>
+                                <td class="fw-bold">Qualification:</td>
+                                <td><span class="badge bg-warning text-dark">@Model.Qualification</span></td>
+                            </tr>
+                            <tr>
+                                <td class="fw-bold">Phone:</td>
+                                <td>@Model.Phone</td>
+                            </tr>
+                            <tr>
+                                <td class="fw-bold">Join Date:</td>
+                                <td>@Model.JoinDate.ToString("MMM dd, yyyy")</td>
+                            </tr>
+                            <tr>
+                                <td class="fw-bold">Account Created:</td>
+                                <td>@Model.User.CreatedAt.ToString("MMM dd, yyyy")</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        @if (Model.Courses.Any())
+        {
+            <div class="card mt-4">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="fas fa-book me-2"></i>
+                        Assigned Courses (@Model.Courses.Count)
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Course Code</th>
+                                    <th>Course Name</th>
+                                    <th>Credits</th>
+                                    <th>Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var course in Model.Courses)
+                                {
+                                    <tr>
+                                        <td><span class="badge bg-info">@course.CourseCode</span></td>
+                                        <td>@course.CourseName</td>
+                                        <td>@course.Credits</td>
+                                        <td>@(course.Description.Length > 50 ? course.Description.Substring(0, 50) + "..." : course.Description)</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card">
+            <div class="card-header">
+                <h6 class="mb-0">
+                    <i class="fas fa-cogs me-2"></i>
+                    Actions
+                </h6>
+            </div>
+            <div class="card-body">
+                <div class="d-grid gap-2">
+                    <a href="@Url.Action("Teachers")" class="btn btn-outline-primary">
+                        <i class="fas fa-arrow-left me-2"></i>
+                        Back to Teachers
+                    </a>
+                    <button type="button" class="btn btn-outline-danger" onclick="confirmDelete(@Model.Id, '@Model.User.FirstName @Model.User.LastName')">
+                        <i class="fas fa-trash me-2"></i>
+                        Delete Teacher
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mt-3">
+            <div class="card-header">
+                <h6 class="mb-0">
+                    <i class="fas fa-chart-bar me-2"></i>
+                    Teaching Stats
+                </h6>
+            </div>
+            <div class="card-body">
+                <div class="row text-center">
+                    <div class="col-12 mb-3">
+                        <h4 class="text-success">@Model.Courses.Count</h4>
+                        <small class="text-muted">Courses Teaching</small>
+                    </div>
+                </div>
+                <div class="text-center">
+                    <small class="text-muted">Department: <strong>@Model.Department</strong></small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function confirmDelete(teacherId, teacherName) {
+    if (confirm(`Are you sure you want to delete teacher: ${teacherName}?\n\nThis action cannot be undone and will remove all associated data.`)) {
+        window.location.href = '@Url.Action("DeleteTeacher")' + '?id=' + teacherId;
+    }
+}
+</script>

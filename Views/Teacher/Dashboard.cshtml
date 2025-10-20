@@ -1,0 +1,107 @@
+@{
+    ViewData["Title"] = "Teacher Dashboard";
+}
+
+<div class="row mb-4">
+    <div class="col-12">
+        <h1 class="page-title">
+            <i class="fas fa-tachometer-alt me-3"></i>
+            Teacher Dashboard
+        </h1>
+        <p class="text-muted fs-5">Welcome back, <strong>@Context.Session.GetString("FullName")</strong>! Manage your classes and students.</p>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-6">
+        <div class="card stats-card bg-primary text-white">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <div class="stats-number">@ViewBag.MyCourses</div>
+                        <div>My Courses</div>
+                    </div>
+                    <i class="fas fa-book fa-2x opacity-75"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6">
+        <div class="card stats-card bg-success text-white">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <div class="stats-number">@ViewBag.TotalStudents</div>
+                        <div>Total Students</div>
+                    </div>
+                    <i class="fas fa-user-graduate fa-2x opacity-75"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">
+                    <i class="fas fa-chart-bar me-2"></i>
+                    Teaching Overview
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row text-center">
+                    <div class="col-6">
+                        <div class="border-end">
+                            <h4 class="text-primary">@ViewBag.MyCourses</h4>
+                            <small class="text-muted">Active Courses</small>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <h4 class="text-success">@ViewBag.TotalStudents</h4>
+                        <small class="text-muted">Students Enrolled</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0">
+                    <i class="fas fa-tasks me-2"></i>
+                    Quick Actions
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="d-grid gap-2">
+                    <a href="@Url.Action("MyCourses")" class="btn btn-outline-primary">
+                        <i class="fas fa-book me-2"></i>
+                        Manage Courses
+                    </a>
+                    <button type="button" class="btn btn-outline-success" onclick="markAttendance()">
+                        <i class="fas fa-calendar-check me-2"></i>
+                        Mark Attendance
+                    </button>
+                    <button type="button" class="btn btn-outline-info" onclick="addGrades()">
+                        <i class="fas fa-chart-line me-2"></i>
+                        Add Grades
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function markAttendance() {
+    alert('Please select a course from "My Courses" to mark attendance.');
+}
+
+function addGrades() {
+    alert('Please select a course from "My Courses" to add grades.');
+}
+</script>

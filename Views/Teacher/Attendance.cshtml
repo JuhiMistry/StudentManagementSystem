@@ -1,0 +1,148 @@
+@{
+    ViewData["Title"] = "Mark Attendance";
+    var course = ViewBag.Course as StudentManagementSystem.Models.Course;
+    var todayAttendance = ViewBag.TodayAttendance as List<StudentManagementSystem.Models.Attendance>;
+}
+
+<div class="row mb-4">
+    <div class="col-12">
+        <h1 class="page-title">
+            <i class="fas fa-calendar-check me-3"></i>
+            Mark Attendance
+        </h1>
+        @if (course != null)
+        {
+            <p class="text-muted">Mark attendance for <strong>@course.CourseName (@course.CourseCode)</strong> - @ViewBag.Today.ToString("MMMM dd, yyyy")</p>
+        }
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="@Url.Action("Dashboard")">Dashboard</a></li>
+                <li class="breadcrumb-item"><a href="@Url.Action("MyCourses")">My Courses</a></li>
+                <li class="breadcrumb-item active">Attendance</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+
+@if (course != null && course.Enrollments.Any())
+{
+    <div class="card">
+        <div class="card-header">
+            <div class="row align-items-center">
+                <div class="col">
+                    <h5 class="mb-0">
+                        <i class="fas fa-list-check me-2"></i>
+                        Today's Attendance - @ViewBag.Today.ToString("dddd, MMMM dd, yyyy")
+                    </h5>
+                </div>
+                <div class="col-auto">
+                    <button type="button" class="btn btn-success btn-sm" onclick="markAllPresent()">
+                        <i class="fas fa-check-double me-2"></i>
+                        Mark All Present
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Student ID</th>
+                            <th>Name</th>
+                            <th>Class</th>
+                            <th>Attendance Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var enrollment in course.Enrollments)
+                        {
+                            var existingAttendance = todayAttendance?.FirstOrDefault(a => a.StudentId == enrollment.Student.Id);
+                            var isPresent = existingAttendance?.IsPresent ?? false;
+                            
+                            <tr>
+                                <td>
+                                    <span class="badge bg-primary">@enrollment.Student.StudentId</span>
+                                </td>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <div class="avatar bg-primary bg-opacity-10 rounded-circle me-3 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                                            <i class="fas fa-user-graduate text-primary"></i>
+                                        </div>
+                                        <div>
+                                            <div class="fw-bold">@enrollment.Student.User.FirstName @enrollment.Student.User.LastName</div>
+                                            <small class="text-muted">@enrollment.Student.Class @enrollment.Student.Section</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="badge bg-info">@enrollment.Student.Class @enrollment.Student.Section</span>
+                                </td>
+                                <td>
+                                    @if (existingAttendance != null)
+                                    {
+                                        <span class="badge @(isPresent ? "bg-success" : "bg-danger")">
+                                            @(isPresent ? "Present" : "Absent")
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-secondary">Not Marked</span>
+                                    }
+                                </td>
+                                <td>
+                                    <div class="btn-group" role="group">
+                                        <form method="post" action="@Url.Action("MarkAttendance")" style="display: inline;">
+                                            <input type="hidden" name="courseId" value="@course.Id" />
+                                            <input type="hidden" name="studentId" value="@enrollment.Student.Id" />
+                                            <input type="hidden" name="isPresent" value="true" />
+                                            <button type="submit" class="btn btn-sm @(isPresent ? "btn-success" : "btn-outline-success")" title="Mark Present">
+                                                <i class="fas fa-check"></i>
+                                            </button>
+                                        </form>
+                                        <form method="post" action="@Url.Action("MarkAttendance")" style="display: inline;">
+                                            <input type="hidden" name="courseId" value="@course.Id" />
+                                            <input type="hidden" name="studentId" value="@enrollment.Student.Id" />
+                                            <input type="hidden" name="isPresent" value="false" />
+                                            <button type="submit" class="btn btn-sm @(!isPresent && existingAttendance != null ? "btn-danger" : "btn-outline-danger")" title="Mark Absent">
+                                                <i class="fas fa-times"></i>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+}
+else
+{
+    <div class="card">
+        <div class="card-body text-center py-5">
+            <i class="fas fa-users fa-3x text-muted mb-3"></i>
+            <h5 class="text-muted">No Students Enrolled</h5>
+            <p class="text-muted">No students are enrolled in this course yet.</p>
+            <a href="@Url.Action("MyCourses")" class="btn btn-primary">
+                <i class="fas fa-arrow-left me-2"></i>
+                Back to My Courses
+            </a>
+        </div>
+    </div>
+}
+
+<script>
+function markAllPresent() {
+    if (confirm('Mark all students as present for today?')) {
+        const presentButtons = document.querySelectorAll('button[title="Mark Present"]');
+        presentButtons.forEach(button => {
+            if (!button.classList.contains('btn-success')) {
+                button.click();
+            }
+        });
+    }
+}
+</script>

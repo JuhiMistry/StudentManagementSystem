@@ -1,0 +1,201 @@
+@model StudentManagementSystem.Models.Course
+@{
+    ViewData["Title"] = "Course Details";
+}
+
+<div class="row mb-4">
+    <div class="col-12">
+        <h1 class="page-title">
+            <i class="fas fa-book me-3"></i>
+            Course Details
+        </h1>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="@Url.Action("Dashboard")">Dashboard</a></li>
+                <li class="breadcrumb-item"><a href="@Url.Action("Courses")">Courses</a></li>
+                <li class="breadcrumb-item active">@Model.CourseName</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-info-circle me-2"></i>
+                    Course Information
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <table class="table table-borderless">
+                            <tr>
+                                <td class="fw-bold">Course Code:</td>
+                                <td><span class="badge bg-info fs-6">@Model.CourseCode</span></td>
+                            </tr>
+                            <tr>
+                                <td class="fw-bold">Course Name:</td>
+                                <td>@Model.CourseName</td>
+                            </tr>
+                            <tr>
+                                <td class="fw-bold">Credits:</td>
+                                <td><span class="badge bg-warning text-dark">@Model.Credits Credits</span></td>
+                            </tr>
+                        </table>
+                    </div>
+                    <div class="col-md-6">
+                        <table class="table table-borderless">
+                            <tr>
+                                <td class="fw-bold">Teacher:</td>
+                                <td>@Model.Teacher.User.FirstName @Model.Teacher.User.LastName</td>
+                            </tr>
+                            <tr>
+                                <td class="fw-bold">Department:</td>
+                                <td><span class="badge bg-success">@Model.Teacher.Department</span></td>
+                            </tr>
+                            <tr>
+                                <td class="fw-bold">Enrollments:</td>
+                                <td><span class="badge bg-primary">@Model.Enrollments.Count Students</span></td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+                @if (!string.IsNullOrEmpty(Model.Description))
+                {
+                    <div class="row mt-3">
+                        <div class="col-12">
+                            <strong>Description:</strong>
+                            <p class="text-muted">@Model.Description</p>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+
+        @if (Model.Enrollments.Any())
+        {
+            <div class="card mt-4">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="fas fa-users me-2"></i>
+                        Enrolled Students (@Model.Enrollments.Count)
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Student ID</th>
+                                    <th>Name</th>
+                                    <th>Class</th>
+                                    <th>Section</th>
+                                    <th>Enrollment Date</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var enrollment in Model.Enrollments)
+                                {
+                                    <tr>
+                                        <td><span class="badge bg-primary">@enrollment.Student.StudentId</span></td>
+                                        <td>@enrollment.Student.User.FirstName @enrollment.Student.User.LastName</td>
+                                        <td>@enrollment.Student.Class</td>
+                                        <td>@enrollment.Student.Section</td>
+                                        <td>@enrollment.EnrollmentDate.ToString("MMM dd, yyyy")</td>
+                                        <td><span class="badge bg-success">@enrollment.Status</span></td>
+                                        <td>
+                                            <button type="button" class="btn btn-sm btn-outline-danger" title="Remove Enrollment" 
+                                                    onclick="confirmCancelEnrollment(@enrollment.Id, '@enrollment.Student.User.FirstName @enrollment.Student.User.LastName', '@Model.CourseName')">
+                                                <i class="fas fa-times"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card">
+            <div class="card-header">
+                <h6 class="mb-0">
+                    <i class="fas fa-cogs me-2"></i>
+                    Actions
+                </h6>
+            </div>
+            <div class="card-body">
+                <div class="d-grid gap-2">
+                    <a href="@Url.Action("Courses")" class="btn btn-outline-primary">
+                        <i class="fas fa-arrow-left me-2"></i>
+                        Back to Courses
+                    </a>
+                    <a href="@Url.Action("ManageEnrollments")" class="btn btn-outline-info">
+                        <i class="fas fa-users me-2"></i>
+                        Manage Enrollments
+                    </a>
+                    <button type="button" class="btn btn-outline-danger" onclick="confirmDelete(@Model.Id, '@Model.CourseName')">
+                        <i class="fas fa-trash me-2"></i>
+                        Delete Course
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mt-3">
+            <div class="card-header">
+                <h6 class="mb-0">
+                    <i class="fas fa-user-tie me-2"></i>
+                    Instructor Details
+                </h6>
+            </div>
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    <div class="avatar bg-success bg-opacity-10 rounded-circle me-3 d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                        <i class="fas fa-chalkboard-teacher text-success fa-lg"></i>
+                    </div>
+                    <div>
+                        <div class="fw-bold">@Model.Teacher.User.FirstName @Model.Teacher.User.LastName</div>
+                        <small class="text-muted">@Model.Teacher.Department</small><br>
+                        <small class="text-muted">@Model.Teacher.Qualification</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function confirmDelete(courseId, courseName) {
+    if (confirm(`Are you sure you want to delete course: ${courseName}?\n\nThis action cannot be undone and will remove all associated data.`)) {
+        window.location.href = '@Url.Action("DeleteCourse")' + '?id=' + courseId;
+    }
+}
+
+// Cancel enrollment confirmation
+function confirmCancelEnrollment(enrollmentId, studentName, courseName) {
+    if (confirm(`Are you sure you want to cancel enrollment for:\n\nStudent: ${studentName}\nCourse: ${courseName}\n\nThis action cannot be undone.`)) {
+        // Create a form and submit it
+        const form = document.createElement('form');
+        form.method = 'POST';
+        form.action = '@Url.Action("CancelEnrollment")';
+        
+        const enrollmentIdInput = document.createElement('input');
+        enrollmentIdInput.type = 'hidden';
+        enrollmentIdInput.name = 'enrollmentId';
+        enrollmentIdInput.value = enrollmentId;
+        
+        form.appendChild(enrollmentIdInput);
+        document.body.appendChild(form);
+        form.submit();
+    }
+}
+</script>

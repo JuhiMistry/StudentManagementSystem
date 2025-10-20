@@ -1,0 +1,158 @@
+@model IEnumerable<StudentManagementSystem.Models.Teacher>
+@{
+    ViewData["Title"] = "Teachers Management";
+}
+
+<div class="content-header">
+    <div>
+        <h1 class="content-title">
+            <i class="fas fa-chalkboard-teacher me-3"></i>
+            Teachers Management
+        </h1>
+        <p class="page-subtitle">Manage teacher accounts and information</p>
+    </div>
+    <div class="content-actions">
+        <a href="@Url.Action("CreateTeacher")" class="btn btn-success">
+            <i class="fas fa-plus me-2"></i>
+            Add New Teacher
+        </a>
+    </div>
+</div>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        <i class="fas fa-check-circle me-2"></i>
+        @TempData["Success"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        <i class="fas fa-exclamation-triangle me-2"></i>
+        @TempData["Error"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<div class="card">
+    <div class="card-header">
+        <div class="row align-items-center">
+            <div class="col">
+                <h5 class="mb-0">
+                    <i class="fas fa-list me-2"></i>
+                    All Teachers (@Model.Count())
+                </h5>
+            </div>
+            <div class="col-auto">
+                <div class="search-container">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" class="form-control" placeholder="Search teachers..." id="searchInput">
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="card-body">
+        @if (Model.Any())
+        {
+            <div class="table-responsive">
+                <table class="table table-hover" id="teachersTable">
+                    <thead>
+                        <tr>
+                            <th>Teacher ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Department</th>
+                            <th>Qualification</th>
+                            <th>Phone</th>
+                            <th>Join Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var teacher in Model)
+                        {
+                            <tr>
+                                <td>
+                                    <span class="badge bg-success fs-6">@teacher.TeacherId</span>
+                                </td>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <div class="avatar bg-success bg-opacity-10 rounded-circle me-3 d-flex align-items-center justify-content-center" style="width: 45px; height: 45px;">
+                                            <i class="fas fa-chalkboard-teacher text-success"></i>
+                                        </div>
+                                        <div>
+                                            <div class="fw-bold text-dark">@teacher.User.FirstName @teacher.User.LastName</div>
+                                            <small class="text-muted">Login: @teacher.User.Email</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="text-success">@teacher.User.Email</span>
+                                </td>
+                                <td>
+                                    <span class="badge bg-info bg-opacity-10 text-info">@teacher.Department</span>
+                                </td>
+                                <td>
+                                    <span class="badge bg-warning bg-opacity-10 text-warning">@teacher.Qualification</span>
+                                </td>
+                                <td>@teacher.Phone</td>
+                                <td>
+                                    <small class="text-muted">@teacher.JoinDate.ToString("MMM dd, yyyy")</small>
+                                </td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <a href="@Url.Action("ViewTeacher", new { id = teacher.Id })" class="btn btn-sm btn-outline-info" title="View Details">
+                                            <i class="fas fa-eye"></i>
+                                        </a>
+                                        <a href="@Url.Action("EditTeacher", new { id = teacher.Id })" class="btn btn-sm btn-outline-warning" title="Edit Teacher">
+                                            <i class="fas fa-edit"></i>
+                                        </a>
+                                        <button type="button" class="btn btn-sm btn-outline-danger" title="Delete Teacher" 
+                                                onclick="confirmDeleteTeacher(@teacher.Id, '@teacher.User.FirstName @teacher.User.LastName')">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <div class="text-center py-5">
+                <i class="fas fa-chalkboard-teacher fa-3x text-muted mb-3"></i>
+                <h5 class="text-muted">No Teachers Found</h5>
+                <p class="text-muted">Start by creating your first teacher account.</p>
+                <a href="@Url.Action("CreateTeacher")" class="btn btn-success">
+                    <i class="fas fa-plus me-2"></i>
+                    Create First Teacher
+                </a>
+            </div>
+        }
+    </div>
+</div>
+
+<script>
+// Simple search functionality
+document.getElementById('searchInput').addEventListener('keyup', function() {
+    const searchTerm = this.value.toLowerCase();
+    const tableRows = document.querySelectorAll('#teachersTable tbody tr');
+    
+    tableRows.forEach(row => {
+        const text = row.textContent.toLowerCase();
+        row.style.display = text.includes(searchTerm) ? '' : 'none';
+    });
+});
+
+// Delete confirmation
+function confirmDeleteTeacher(teacherId, teacherName) {
+    if (confirm(`Are you sure you want to delete teacher: ${teacherName}?\n\nThis action cannot be undone and will remove all associated data.`)) {
+        window.location.href = '@Url.Action("DeleteTeacher")' + '?id=' + teacherId;
+    }
+}
+</script>

@@ -1,0 +1,199 @@
+@model IEnumerable<StudentManagementSystem.Models.Grade>
+@{
+    ViewData["Title"] = "Manage Grades";
+    var courseId = ViewBag.CourseId;
+    var students = ViewBag.Students as List<StudentManagementSystem.Models.Enrollment>;
+    var course = students?.FirstOrDefault()?.Course;
+}
+
+<div class="row mb-4">
+    <div class="col-12">
+        <h1 class="page-title">
+            <i class="fas fa-chart-line me-3"></i>
+            Manage Grades
+        </h1>
+        @if (course != null)
+        {
+            <p class="text-muted">Manage grades for <strong>@course.CourseName (@course.CourseCode)</strong></p>
+        }
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="@Url.Action("Dashboard")">Dashboard</a></li>
+                <li class="breadcrumb-item"><a href="@Url.Action("MyCourses")">My Courses</a></li>
+                <li class="breadcrumb-item active">Grades</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-plus me-2"></i>
+                    Add New Grade
+                </h5>
+            </div>
+            <div class="card-body">
+                <form method="post" action="@Url.Action("AddGrade")">
+                    <input type="hidden" name="CourseId" value="@courseId" />
+                    <input type="hidden" name="DateRecorded" value="@DateTime.Now" />
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Select Student</label>
+                        <select class="form-select" name="StudentId" required>
+                            <option value="">Choose Student...</option>
+                            @if (students != null)
+                            {
+                                @foreach (var enrollment in students)
+                                {
+                                    <option value="@enrollment.Student.Id">
+                                        @enrollment.Student.StudentId - @enrollment.Student.User.FirstName @enrollment.Student.User.LastName
+                                    </option>
+                                }
+                            }
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Assignment Type</label>
+                        <select class="form-select" name="AssignmentType" required>
+                            <option value="">Select Type...</option>
+                            <option value="Quiz">Quiz</option>
+                            <option value="Assignment">Assignment</option>
+                            <option value="Midterm">Midterm Exam</option>
+                            <option value="Final">Final Exam</option>
+                            <option value="Project">Project</option>
+                            <option value="Presentation">Presentation</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Assignment Name</label>
+                        <input type="text" class="form-control" name="AssignmentName" placeholder="e.g., Quiz 1, Midterm Exam" required>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-6">
+                            <div class="mb-3">
+                                <label class="form-label">Score</label>
+                                <input type="number" class="form-control" name="Score" min="0" step="0.01" required>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="mb-3">
+                                <label class="form-label">Max Score</label>
+                                <input type="number" class="form-control" name="MaxScore" min="1" step="0.01" required>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary w-100">
+                        <i class="fas fa-save me-2"></i>
+                        Add Grade
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header">
+                <div class="row align-items-center">
+                    <div class="col">
+                        <h5 class="mb-0">
+                            <i class="fas fa-list me-2"></i>
+                            Recorded Grades (@Model.Count())
+                        </h5>
+                    </div>
+                    <div class="col-auto">
+                        <div class="input-group">
+                            <input type="text" class="form-control" placeholder="Search grades..." id="searchInput">
+                            <button class="btn btn-outline-secondary" type="button">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card-body">
+                @if (Model.Any())
+                {
+                    <div class="table-responsive">
+                        <table class="table table-hover" id="gradesTable">
+                            <thead>
+                                <tr>
+                                    <th>Student</th>
+                                    <th>Assignment</th>
+                                    <th>Type</th>
+                                    <th>Score</th>
+                                    <th>Percentage</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var grade in Model.OrderByDescending(g => g.DateRecorded))
+                                {
+                                    var percentage = Math.Round((double)grade.Score / (double)grade.MaxScore * 100, 1);
+                                    var badgeClass = percentage >= 90 ? "bg-success" : percentage >= 80 ? "bg-info" : percentage >= 70 ? "bg-warning" : "bg-danger";
+                                    
+                                    <tr>
+                                        <td>
+                                            <div class="d-flex align-items-center">
+                                                <div class="avatar bg-primary bg-opacity-10 rounded-circle me-2 d-flex align-items-center justify-content-center" style="width: 35px; height: 35px;">
+                                                    <i class="fas fa-user-graduate text-primary"></i>
+                                                </div>
+                                                <div>
+                                                    <div class="fw-bold">@grade.Student.User.FirstName @grade.Student.User.LastName</div>
+                                                    <small class="text-muted">@grade.Student.StudentId</small>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="fw-bold">@grade.AssignmentName</div>
+                                        </td>
+                                        <td>
+                                            <span class="badge bg-secondary">@grade.AssignmentType</span>
+                                        </td>
+                                        <td>
+                                            <span class="fw-bold">@grade.Score / @grade.MaxScore</span>
+                                        </td>
+                                        <td>
+                                            <span class="badge @badgeClass">@percentage%</span>
+                                        </td>
+                                        <td>
+                                            <small class="text-muted">@grade.DateRecorded.ToString("MMM dd, yyyy")</small>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+                else
+                {
+                    <div class="text-center py-5">
+                        <i class="fas fa-chart-line fa-3x text-muted mb-3"></i>
+                        <h5 class="text-muted">No Grades Recorded</h5>
+                        <p class="text-muted">Start by adding grades for your students using the form on the left.</p>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Simple search functionality
+document.getElementById('searchInput').addEventListener('keyup', function() {
+    const searchTerm = this.value.toLowerCase();
+    const tableRows = document.querySelectorAll('#gradesTable tbody tr');
+    
+    tableRows.forEach(row => {
+        const text = row.textContent.toLowerCase();
+        row.style.display = text.includes(searchTerm) ? '' : 'none';
+    });
+});
+</script>

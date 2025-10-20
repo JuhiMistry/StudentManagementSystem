@@ -1,0 +1,196 @@
+@model IEnumerable<StudentManagementSystem.Models.Enrollment>
+@{
+    ViewData["Title"] = "Manage Enrollments";
+}
+
+<div class="row mb-4">
+    <div class="col-12">
+        <h1 class="page-title">
+            <i class="fas fa-users me-3"></i>
+            Manage Enrollments
+        </h1>
+        <p class="text-muted">Enroll students in courses and manage existing enrollments</p>
+    </div>
+</div>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        <i class="fas fa-check-circle me-2"></i>
+        @TempData["Success"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        <i class="fas fa-exclamation-triangle me-2"></i>
+        @TempData["Error"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<div class="row">
+    <div class="col-lg-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-plus me-2"></i>
+                    Enroll Student
+                </h5>
+            </div>
+            <div class="card-body">
+                <form method="post" action="@Url.Action("EnrollStudent")">
+                    <div class="mb-3">
+                        <label class="form-label">Select Student</label>
+                        <select class="form-select" name="studentId" required>
+                            <option value="">Choose Student...</option>
+                            @foreach (var student in ViewBag.Students as List<StudentManagementSystem.Models.Student>)
+                            {
+                                <option value="@student.Id">
+                                    @student.StudentId - @student.User.FirstName @student.User.LastName (@student.Class @student.Section)
+                                </option>
+                            }
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Select Course</label>
+                        <select class="form-select" name="courseId" required>
+                            <option value="">Choose Course...</option>
+                            @foreach (var course in ViewBag.Courses as List<StudentManagementSystem.Models.Course>)
+                            {
+                                <option value="@course.Id">
+                                    @course.CourseCode - @course.CourseName (@course.Credits Credits)
+                                </option>
+                            }
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">
+                        <i class="fas fa-user-plus me-2"></i>
+                        Enroll Student
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header">
+                <div class="row align-items-center">
+                    <div class="col">
+                        <h5 class="mb-0">
+                            <i class="fas fa-list me-2"></i>
+                            Current Enrollments (@Model.Count())
+                        </h5>
+                    </div>
+                    <div class="col-auto">
+                        <div class="input-group">
+                            <input type="text" class="form-control" placeholder="Search enrollments..." id="searchInput">
+                            <button class="btn btn-outline-secondary" type="button">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card-body">
+                @if (Model.Any())
+                {
+                    <div class="table-responsive">
+                        <table class="table table-hover" id="enrollmentsTable">
+                            <thead>
+                                <tr>
+                                    <th>Student</th>
+                                    <th>Course</th>
+                                    <th>Class</th>
+                                    <th>Enrollment Date</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var enrollment in Model)
+                                {
+                                    <tr>
+                                        <td>
+                                            <div class="d-flex align-items-center">
+                                                <div class="avatar bg-primary bg-opacity-10 rounded-circle me-2 d-flex align-items-center justify-content-center" style="width: 35px; height: 35px;">
+                                                    <i class="fas fa-user-graduate text-primary"></i>
+                                                </div>
+                                                <div>
+                                                    <div class="fw-bold">@enrollment.Student.User.FirstName @enrollment.Student.User.LastName</div>
+                                                    <small class="text-muted">@enrollment.Student.StudentId</small>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div>
+                                                <div class="fw-bold">@enrollment.Course.CourseName</div>
+                                                <small class="text-muted">@enrollment.Course.CourseCode</small>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <span class="badge bg-info">@enrollment.Student.Class @enrollment.Student.Section</span>
+                                        </td>
+                                        <td>@enrollment.EnrollmentDate.ToString("MMM dd, yyyy")</td>
+                                        <td>
+                                            <span class="badge bg-success">@enrollment.Status</span>
+                                        </td>
+                                        <td>
+                                            <button type="button" class="btn btn-sm btn-outline-danger" title="Remove Enrollment" 
+                                                    onclick="confirmCancelEnrollment(@enrollment.Id, '@enrollment.Student.User.FirstName @enrollment.Student.User.LastName', '@enrollment.Course.CourseName')">
+                                                <i class="fas fa-times"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+                else
+                {
+                    <div class="text-center py-5">
+                        <i class="fas fa-users fa-3x text-muted mb-3"></i>
+                        <h5 class="text-muted">No Enrollments Found</h5>
+                        <p class="text-muted">Start by enrolling students in courses using the form on the left.</p>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Simple search functionality
+document.getElementById('searchInput').addEventListener('keyup', function() {
+    const searchTerm = this.value.toLowerCase();
+    const tableRows = document.querySelectorAll('#enrollmentsTable tbody tr');
+    
+    tableRows.forEach(row => {
+        const text = row.textContent.toLowerCase();
+        row.style.display = text.includes(searchTerm) ? '' : 'none';
+    });
+});
+
+// Cancel enrollment confirmation
+function confirmCancelEnrollment(enrollmentId, studentName, courseName) {
+    if (confirm(`Are you sure you want to cancel enrollment for:\n\nStudent: ${studentName}\nCourse: ${courseName}\n\nThis action cannot be undone.`)) {
+        // Create a form and submit it
+        const form = document.createElement('form');
+        form.method = 'POST';
+        form.action = '@Url.Action("CancelEnrollment")';
+        
+        const enrollmentIdInput = document.createElement('input');
+        enrollmentIdInput.type = 'hidden';
+        enrollmentIdInput.name = 'enrollmentId';
+        enrollmentIdInput.value = enrollmentId;
+        
+        form.appendChild(enrollmentIdInput);
+        document.body.appendChild(form);
+        form.submit();
+    }
+}
+</script>

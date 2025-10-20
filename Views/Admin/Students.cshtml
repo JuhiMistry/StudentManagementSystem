@@ -1,0 +1,158 @@
+@model IEnumerable<StudentManagementSystem.Models.Student>
+@{
+    ViewData["Title"] = "Students Management";
+}
+
+<div class="content-header">
+    <div>
+        <h1 class="content-title">
+            <i class="fas fa-user-graduate me-3"></i>
+            Students Management
+        </h1>
+        <p class="page-subtitle">Manage student accounts and information</p>
+    </div>
+    <div class="content-actions">
+        <a href="@Url.Action("CreateStudent")" class="btn btn-primary">
+            <i class="fas fa-plus me-2"></i>
+            Add New Student
+        </a>
+    </div>
+</div>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        <i class="fas fa-check-circle me-2"></i>
+        @TempData["Success"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        <i class="fas fa-exclamation-triangle me-2"></i>
+        @TempData["Error"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<div class="card">
+    <div class="card-header">
+        <div class="row align-items-center">
+            <div class="col">
+                <h5 class="mb-0">
+                    <i class="fas fa-list me-2"></i>
+                    All Students (@Model.Count())
+                </h5>
+            </div>
+            <div class="col-auto">
+                <div class="search-container">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" class="form-control" placeholder="Search students..." id="searchInput">
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="card-body">
+        @if (Model.Any())
+        {
+            <div class="table-responsive">
+                <table class="table table-hover" id="studentsTable">
+                    <thead>
+                        <tr>
+                            <th>Student ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Class</th>
+                            <th>Section</th>
+                            <th>Phone</th>
+                            <th>Enrollment Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var student in Model)
+                        {
+                            <tr>
+                                <td>
+                                    <span class="badge bg-primary fs-6">@student.StudentId</span>
+                                </td>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <div class="avatar bg-primary bg-opacity-10 rounded-circle me-3 d-flex align-items-center justify-content-center" style="width: 45px; height: 45px;">
+                                            <i class="fas fa-user-graduate text-primary"></i>
+                                        </div>
+                                        <div>
+                                            <div class="fw-bold text-dark">@student.User.FirstName @student.User.LastName</div>
+                                            <small class="text-muted">Login: @student.User.Email</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="text-primary">@student.User.Email</span>
+                                </td>
+                                <td>
+                                    <span class="badge bg-info bg-opacity-10 text-info">@student.Class</span>
+                                </td>
+                                <td>
+                                    <span class="badge bg-success bg-opacity-10 text-success">Section @student.Section</span>
+                                </td>
+                                <td>@(string.IsNullOrEmpty(student.Phone) ? "Not provided" : student.Phone)</td>
+                                <td>
+                                    <small class="text-muted">@student.EnrollmentDate.ToString("MMM dd, yyyy")</small>
+                                </td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <a href="@Url.Action("ViewStudent", new { id = student.Id })" class="btn btn-sm btn-outline-info" title="View Details">
+                                            <i class="fas fa-eye"></i>
+                                        </a>
+                                        <a href="@Url.Action("EditStudent", new { id = student.Id })" class="btn btn-sm btn-outline-warning" title="Edit Student">
+                                            <i class="fas fa-edit"></i>
+                                        </a>
+                                        <button type="button" class="btn btn-sm btn-outline-danger" title="Delete Student" 
+                                                onclick="confirmDelete(@student.Id, '@student.User.FirstName @student.User.LastName')">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <div class="text-center py-5">
+                <i class="fas fa-user-graduate fa-3x text-muted mb-3"></i>
+                <h5 class="text-muted">No Students Found</h5>
+                <p class="text-muted">Start by creating your first student account.</p>
+                <a href="@Url.Action("CreateStudent")" class="btn btn-primary">
+                    <i class="fas fa-plus me-2"></i>
+                    Create First Student
+                </a>
+            </div>
+        }
+    </div>
+</div>
+
+<script>
+// Simple search functionality
+document.getElementById('searchInput').addEventListener('keyup', function() {
+    const searchTerm = this.value.toLowerCase();
+    const tableRows = document.querySelectorAll('#studentsTable tbody tr');
+    
+    tableRows.forEach(row => {
+        const text = row.textContent.toLowerCase();
+        row.style.display = text.includes(searchTerm) ? '' : 'none';
+    });
+});
+
+// Delete confirmation
+function confirmDelete(studentId, studentName) {
+    if (confirm(`Are you sure you want to delete student: ${studentName}?\n\nThis action cannot be undone and will remove all associated data.`)) {
+        window.location.href = '@Url.Action("DeleteStudent")' + '?id=' + studentId;
+    }
+}
+</script>

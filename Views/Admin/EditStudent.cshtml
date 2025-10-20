@@ -1,0 +1,194 @@
+@model StudentManagementSystem.Models.Student
+@{
+    ViewData["Title"] = "Edit Student";
+}
+
+<div class="row mb-4">
+    <div class="col-md-8">
+        <h1 class="page-title">
+            <i class="fas fa-user-edit me-3"></i>
+            Edit Student
+        </h1>
+        <p class="text-muted">Update student information and account details</p>
+    </div>
+    <div class="col-md-4 text-end">
+        <a href="@Url.Action("Students")" class="btn btn-outline-secondary">
+            <i class="fas fa-arrow-left me-2"></i>
+            Back to Students
+        </a>
+    </div>
+</div>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        <i class="fas fa-check-circle me-2"></i>
+        @TempData["Success"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        <i class="fas fa-exclamation-triangle me-2"></i>
+        @TempData["Error"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<div class="row">
+    <div class="col-lg-8 mx-auto">
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">
+                    <i class="fas fa-user-graduate me-2"></i>
+                    Student Information
+                </h5>
+            </div>
+            <div class="card-body">
+                <form method="post" class="needs-validation" novalidate>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="FirstName" class="form-label">
+                                <i class="fas fa-user me-1"></i>
+                                First Name <span class="text-danger">*</span>
+                            </label>
+                            <input type="text" class="form-control" id="FirstName" name="FirstName" 
+                                   value="@Model.User.FirstName" required>
+                            <div class="invalid-feedback">Please provide a valid first name.</div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="LastName" class="form-label">
+                                <i class="fas fa-user me-1"></i>
+                                Last Name <span class="text-danger">*</span>
+                            </label>
+                            <input type="text" class="form-control" id="LastName" name="LastName" 
+                                   value="@Model.User.LastName" required>
+                            <div class="invalid-feedback">Please provide a valid last name.</div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="Email" class="form-label">
+                                <i class="fas fa-envelope me-1"></i>
+                                Email Address <span class="text-danger">*</span>
+                            </label>
+                            <input type="email" class="form-control" id="Email" name="Email" 
+                                   value="@Model.User.Email" required>
+                            <div class="invalid-feedback">Please provide a valid email address.</div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="StudentId" class="form-label">
+                                <i class="fas fa-id-card me-1"></i>
+                                Student ID <span class="text-danger">*</span>
+                            </label>
+                            <input type="text" class="form-control" id="StudentId" name="StudentId" 
+                                   value="@Model.StudentId" required>
+                            <div class="invalid-feedback">Please provide a valid student ID.</div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="Class" class="form-label">
+                                <i class="fas fa-graduation-cap me-1"></i>
+                                Class <span class="text-danger">*</span>
+                            </label>
+                            <select class="form-select" id="Class" name="Class" required>
+                                <option value="">Select Class</option>
+                                <option value="Grade 1" selected="@(Model.Class == "Grade 1")">Grade 1</option>
+                                <option value="Grade 2" selected="@(Model.Class == "Grade 2")">Grade 2</option>
+                                <option value="Grade 3" selected="@(Model.Class == "Grade 3")">Grade 3</option>
+                                <option value="Grade 4" selected="@(Model.Class == "Grade 4")">Grade 4</option>
+                                <option value="Grade 5" selected="@(Model.Class == "Grade 5")">Grade 5</option>
+                                <option value="Grade 6" selected="@(Model.Class == "Grade 6")">Grade 6</option>
+                                <option value="Grade 7" selected="@(Model.Class == "Grade 7")">Grade 7</option>
+                                <option value="Grade 8" selected="@(Model.Class == "Grade 8")">Grade 8</option>
+                                <option value="Grade 9" selected="@(Model.Class == "Grade 9")">Grade 9</option>
+                                <option value="Grade 10" selected="@(Model.Class == "Grade 10")">Grade 10</option>
+                                <option value="Grade 11" selected="@(Model.Class == "Grade 11")">Grade 11</option>
+                                <option value="Grade 12" selected="@(Model.Class == "Grade 12")">Grade 12</option>
+                            </select>
+                            <div class="invalid-feedback">Please select a class.</div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="Section" class="form-label">
+                                <i class="fas fa-layer-group me-1"></i>
+                                Section <span class="text-danger">*</span>
+                            </label>
+                            <select class="form-select" id="Section" name="Section" required>
+                                <option value="">Select Section</option>
+                                <option value="A" selected="@(Model.Section == "A")">A</option>
+                                <option value="B" selected="@(Model.Section == "B")">B</option>
+                                <option value="C" selected="@(Model.Section == "C")">C</option>
+                                <option value="D" selected="@(Model.Section == "D")">D</option>
+                            </select>
+                            <div class="invalid-feedback">Please select a section.</div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="DateOfBirth" class="form-label">
+                                <i class="fas fa-calendar me-1"></i>
+                                Date of Birth <span class="text-danger">*</span>
+                            </label>
+                            <input type="date" class="form-control" id="DateOfBirth" name="DateOfBirth" 
+                                   value="@Model.DateOfBirth.ToString("yyyy-MM-dd")" required>
+                            <div class="invalid-feedback">Please provide a valid date of birth.</div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="Phone" class="form-label">
+                                <i class="fas fa-phone me-1"></i>
+                                Phone Number
+                            </label>
+                            <input type="tel" class="form-control" id="Phone" name="Phone" 
+                                   value="@Model.Phone" placeholder="Enter phone number">
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="Address" class="form-label">
+                            <i class="fas fa-map-marker-alt me-1"></i>
+                            Address
+                        </label>
+                        <textarea class="form-control" id="Address" name="Address" rows="3" 
+                                  placeholder="Enter complete address">@Model.Address</textarea>
+                    </div>
+
+                    <div class="d-flex justify-content-between">
+                        <a href="@Url.Action("Students")" class="btn btn-secondary">
+                            <i class="fas fa-times me-2"></i>
+                            Cancel
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save me-2"></i>
+                            Update Student
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Bootstrap form validation
+(function() {
+    'use strict';
+    window.addEventListener('load', function() {
+        var forms = document.getElementsByClassName('needs-validation');
+        var validation = Array.prototype.filter.call(forms, function(form) {
+            form.addEventListener('submit', function(event) {
+                if (form.checkValidity() === false) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                }
+                form.classList.add('was-validated');
+            }, false);
+        });
+    }, false);
+})();
+</script>

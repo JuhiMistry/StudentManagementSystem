@@ -1,0 +1,65 @@
+@model IEnumerable<StudentManagementSystem.Models.Course>
+@{
+    ViewData["Title"] = "My Courses";
+}
+
+<div class="row mb-4">
+    <div class="col-12">
+        <h1 class="page-title">
+            <i class="fas fa-book me-3"></i>
+            My Courses
+        </h1>
+        <p class="text-muted">Manage your assigned courses, students, and assessments</p>
+    </div>
+</div>
+
+<div class="row g-4">
+    @foreach (var course in Model)
+    {
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100">
+                <div class="card-header bg-primary text-white">
+                    <h6 class="mb-0">@course.CourseCode</h6>
+                </div>
+                <div class="card-body">
+                    <h5 class="card-title">@course.CourseName</h5>
+                    <p class="card-text text-muted">@course.Description</p>
+                    <div class="mb-2">
+                        <small class="text-muted">
+                            <i class="fas fa-users me-1"></i>
+                            @course.Enrollments.Count Students Enrolled
+                        </small>
+                    </div>
+                    <div class="mb-2">
+                        <small class="text-muted">
+                            <i class="fas fa-star me-1"></i>
+                            @course.Credits Credits
+                        </small>
+                    </div>
+                </div>
+                <div class="card-footer bg-light">
+                    <div class="btn-group w-100" role="group">
+                        <a href="@Url.Action("Students", new { courseId = course.Id })" class="btn btn-sm btn-outline-primary">
+                            <i class="fas fa-users"></i> Students
+                        </a>
+                        <a href="@Url.Action("Attendance", new { courseId = course.Id })" class="btn btn-sm btn-outline-success">
+                            <i class="fas fa-calendar-check"></i> Attendance
+                        </a>
+                        <a href="@Url.Action("Grades", new { courseId = course.Id })" class="btn btn-sm btn-outline-info">
+                            <i class="fas fa-chart-line"></i> Grades
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@if (!Model.Any())
+{
+    <div class="text-center py-5">
+        <i class="fas fa-book fa-3x text-muted mb-3"></i>
+        <h4 class="text-muted">No Courses Assigned</h4>
+        <p class="text-muted">You don't have any courses assigned yet. Please contact the administrator.</p>
+    </div>
+}

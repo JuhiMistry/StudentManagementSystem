@@ -1,0 +1,174 @@
+@{
+    ViewData["Title"] = "Create Teacher";
+}
+
+<div class="row mb-4">
+    <div class="col-12">
+        <h1 class="page-title">
+            <i class="fas fa-chalkboard-teacher me-3"></i>
+            Create New Teacher
+        </h1>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="@Url.Action("Dashboard")">Dashboard</a></li>
+                <li class="breadcrumb-item"><a href="@Url.Action("Teachers")">Teachers</a></li>
+                <li class="breadcrumb-item active">Create Teacher</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-user-tie me-2"></i>
+                    Teacher Information
+                </h5>
+            </div>
+            <div class="card-body">
+                @if (TempData["Error"] != null)
+                {
+                    <div class="alert alert-danger" role="alert">
+                        <i class="fas fa-exclamation-triangle me-2"></i>
+                        @TempData["Error"]
+                    </div>
+                }
+                
+                <form method="post">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6 class="fw-bold mb-3 text-primary">
+                                <i class="fas fa-user-circle me-2"></i>
+                                Login Credentials
+                            </h6>
+                            <div class="mb-3">
+                                <label class="form-label">Email Address *</label>
+                                <input type="email" class="form-control" name="Email" placeholder="teacher@example.com" required>
+                                <small class="text-muted">This will be used for login</small>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Password *</label>
+                                <input type="password" class="form-control" name="Password" placeholder="Enter secure password" required>
+                                <small class="text-muted">Minimum 6 characters</small>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">First Name *</label>
+                                <input type="text" class="form-control" name="FirstName" placeholder="Enter first name" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Last Name *</label>
+                                <input type="text" class="form-control" name="LastName" placeholder="Enter last name" required>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <h6 class="fw-bold mb-3 text-success">
+                                <i class="fas fa-briefcase me-2"></i>
+                                Professional Details
+                            </h6>
+                            <div class="mb-3">
+                                <label class="form-label">Teacher ID *</label>
+                                <input type="text" class="form-control" name="TeacherId" placeholder="e.g., TCH2024001" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Department *</label>
+                                <select class="form-select" name="Department" required>
+                                    <option value="">Select Department</option>
+                                    <option value="Mathematics">Mathematics</option>
+                                    <option value="Science">Science</option>
+                                    <option value="English">English</option>
+                                    <option value="History">History</option>
+                                    <option value="Geography">Geography</option>
+                                    <option value="Physics">Physics</option>
+                                    <option value="Chemistry">Chemistry</option>
+                                    <option value="Biology">Biology</option>
+                                    <option value="Computer Science">Computer Science</option>
+                                    <option value="Physical Education">Physical Education</option>
+                                    <option value="Arts">Arts</option>
+                                    <option value="Music">Music</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Qualification *</label>
+                                <select class="form-select" name="Qualification" required>
+                                    <option value="">Select Qualification</option>
+                                    <option value="B.Ed">B.Ed (Bachelor of Education)</option>
+                                    <option value="M.Ed">M.Ed (Master of Education)</option>
+                                    <option value="B.A">B.A (Bachelor of Arts)</option>
+                                    <option value="M.A">M.A (Master of Arts)</option>
+                                    <option value="B.Sc">B.Sc (Bachelor of Science)</option>
+                                    <option value="M.Sc">M.Sc (Master of Science)</option>
+                                    <option value="B.Tech">B.Tech (Bachelor of Technology)</option>
+                                    <option value="M.Tech">M.Tech (Master of Technology)</option>
+                                    <option value="PhD">PhD (Doctor of Philosophy)</option>
+                                    <option value="B.Com">B.Com (Bachelor of Commerce)</option>
+                                    <option value="M.Com">M.Com (Master of Commerce)</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Phone Number *</label>
+                                <input type="tel" class="form-control" name="Phone" placeholder="Enter phone number" required>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row mt-4">
+                        <div class="col-12">
+                            <div class="d-flex gap-2">
+                                <button type="submit" class="btn btn-success">
+                                    <i class="fas fa-save me-2"></i>
+                                    Create Teacher Account
+                                </button>
+                                <a href="@Url.Action("Teachers")" class="btn btn-outline-secondary">
+                                    <i class="fas fa-arrow-left me-2"></i>
+                                    Back to Teachers
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-4">
+        <div class="card">
+            <div class="card-header">
+                <h6 class="mb-0">
+                    <i class="fas fa-info-circle me-2"></i>
+                    Important Notes
+                </h6>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-success">
+                    <h6 class="alert-heading">
+                        <i class="fas fa-lightbulb me-2"></i>
+                        Login Instructions
+                    </h6>
+                    <p class="mb-0">The teacher will use their <strong>email address</strong> and <strong>password</strong> to log into the system.</p>
+                </div>
+                
+                <ul class="list-unstyled">
+                    <li class="mb-2">
+                        <i class="fas fa-check text-success me-2"></i>
+                        Email must be unique
+                    </li>
+                    <li class="mb-2">
+                        <i class="fas fa-check text-success me-2"></i>
+                        Teacher ID must be unique
+                    </li>
+                    <li class="mb-2">
+                        <i class="fas fa-check text-success me-2"></i>
+                        Select appropriate department
+                    </li>
+                    <li class="mb-2">
+                        <i class="fas fa-check text-success me-2"></i>
+                        Valid qualification required
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>

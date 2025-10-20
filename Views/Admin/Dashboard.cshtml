@@ -1,0 +1,175 @@
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<div class="row mb-4">
+    <div class="col-12">
+        <h1 class="page-title">
+            <i class="fas fa-tachometer-alt me-3"></i>
+            Admin Dashboard
+        </h1>
+        <p class="text-muted fs-5">Manage your educational institution with ease</p>
+    </div>
+</div>
+
+<div class="row g-4 mb-5">
+    <div class="col-lg-3 col-md-6">
+        <div class="card dashboard-card" style="height: 140px;">
+            <div class="card-body stats-card d-flex align-items-center">
+                <div class="d-flex justify-content-between align-items-center w-100">
+                    <div>
+                        <div class="stats-number">@ViewBag.TotalStudents</div>
+                        <div class="stats-label">Total Students</div>
+                    </div>
+                    <div class="text-end">
+                        <i class="fas fa-user-graduate fa-3x opacity-75"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-3 col-md-6">
+        <div class="card" style="background: linear-gradient(135deg, #10b981, #059669); color: white; height: 140px;">
+            <div class="card-body stats-card d-flex align-items-center">
+                <div class="d-flex justify-content-between align-items-center w-100">
+                    <div>
+                        <div class="stats-number">@ViewBag.TotalTeachers</div>
+                        <div class="stats-label">Total Teachers</div>
+                    </div>
+                    <div class="text-end">
+                        <i class="fas fa-chalkboard-teacher fa-3x opacity-75"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-3 col-md-6">
+        <div class="card" style="background: linear-gradient(135deg, #06b6d4, #0891b2); color: white; height: 140px;">
+            <div class="card-body stats-card d-flex align-items-center">
+                <div class="d-flex justify-content-between align-items-center w-100">
+                    <div>
+                        <div class="stats-number">@ViewBag.TotalCourses</div>
+                        <div class="stats-label">Total Courses</div>
+                    </div>
+                    <div class="text-end">
+                        <i class="fas fa-book fa-3x opacity-75"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-3 col-md-6">
+        <div class="card" style="background: linear-gradient(135deg, #f59e0b, #d97706); color: white; height: 140px;">
+            <div class="card-body stats-card d-flex align-items-center">
+                <div class="d-flex justify-content-between align-items-center w-100">
+                    <div>
+                        <div class="stats-number">@ViewBag.TotalUsers</div>
+                        <div class="stats-label">Total Users</div>
+                    </div>
+                    <div class="text-end">
+                        <i class="fas fa-users fa-3x opacity-75"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-rocket me-2"></i>
+                    Quick Actions
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <a href="@Url.Action("CreateStudent")" class="btn btn-primary w-100 py-3">
+                            <i class="fas fa-user-plus fa-lg mb-2 d-block"></i>
+                            Add Student
+                        </a>
+                    </div>
+                    <div class="col-md-4">
+                        <a href="@Url.Action("CreateTeacher")" class="btn btn-success w-100 py-3">
+                            <i class="fas fa-user-tie fa-lg mb-2 d-block"></i>
+                            Add Teacher
+                        </a>
+                    </div>
+                    <div class="col-md-4">
+                        <a href="@Url.Action("CreateCourse")" class="btn btn-info w-100 py-3">
+                            <i class="fas fa-book-open fa-lg mb-2 d-block"></i>
+                            Create Course
+                        </a>
+                    </div>
+                </div>
+                <hr class="my-4">
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <a href="@Url.Action("Students")" class="btn btn-outline-primary w-100 py-2">
+                            <i class="fas fa-users me-2"></i>
+                            Manage Students
+                        </a>
+                    </div>
+                    <div class="col-md-4">
+                        <a href="@Url.Action("Teachers")" class="btn btn-outline-success w-100 py-2">
+                            <i class="fas fa-chalkboard-teacher me-2"></i>
+                            Manage Teachers
+                        </a>
+                    </div>
+                    <div class="col-md-4">
+                        <a href="@Url.Action("Courses")" class="btn btn-outline-info w-100 py-2">
+                            <i class="fas fa-book me-2"></i>
+                            Manage Courses
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-chart-pie me-2"></i>
+                    System Status
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="text-center mb-3">
+                    <div class="row">
+                        <div class="col-6">
+                            <div class="border-end pe-3">
+                                <h3 class="text-primary mb-1">@ViewBag.TotalStudents</h3>
+                                <small class="text-muted fw-bold">ACTIVE STUDENTS</small>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="ps-3">
+                                <h3 class="text-success mb-1">@ViewBag.TotalCourses</h3>
+                                <small class="text-muted fw-bold">COURSES OFFERED</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <hr>
+                <div class="d-grid gap-2">
+                    <a href="@Url.Action("ManageEnrollments")" class="btn btn-outline-warning">
+                        <i class="fas fa-user-cog me-2"></i>
+                        Manage Enrollments
+                    </a>
+                    <a href="@Url.Action("Students")" class="btn btn-outline-primary">
+                        <i class="fas fa-eye me-2"></i>
+                        View All Records
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

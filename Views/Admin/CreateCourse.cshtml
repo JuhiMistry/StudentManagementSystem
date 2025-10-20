@@ -1,0 +1,150 @@
+@{
+    ViewData["Title"] = "Create Course";
+}
+
+<div class="row mb-4">
+    <div class="col-12">
+        <h1 class="page-title">
+            <i class="fas fa-book-open me-3"></i>
+            Create New Course
+        </h1>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="@Url.Action("Dashboard")">Dashboard</a></li>
+                <li class="breadcrumb-item"><a href="@Url.Action("Courses")">Courses</a></li>
+                <li class="breadcrumb-item active">Create Course</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0">Course Information</h5>
+            </div>
+            <div class="card-body">
+                @if (TempData["Error"] != null)
+                {
+                    <div class="alert alert-danger" role="alert">
+                        <i class="fas fa-exclamation-triangle me-2"></i>
+                        @TempData["Error"]
+                    </div>
+                }
+                
+                <form method="post">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">Course Code</label>
+                                <input type="text" class="form-control" name="CourseCode" placeholder="e.g., MATH101" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Course Name</label>
+                                <input type="text" class="form-control" name="CourseName" placeholder="e.g., Basic Mathematics" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Credits</label>
+                                <select class="form-select" name="Credits" required>
+                                    <option value="">Select Credits</option>
+                                    <option value="1">1 Credit</option>
+                                    <option value="2">2 Credits</option>
+                                    <option value="3">3 Credits</option>
+                                    <option value="4">4 Credits</option>
+                                    <option value="5">5 Credits</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">Assign Teacher</label>
+                                <select class="form-select" name="TeacherId" required>
+                                    <option value="">Select Teacher</option>
+                                    @foreach (var teacher in ViewBag.Teachers as List<StudentManagementSystem.Models.Teacher>)
+                                    {
+                                        <option value="@teacher.Id">
+                                            @teacher.User.FirstName @teacher.User.LastName - @teacher.Department
+                                        </option>
+                                    }
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Description</label>
+                                <textarea class="form-control" name="Description" rows="4" placeholder="Course description..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row mt-4">
+                        <div class="col-12">
+                            <div class="d-flex gap-2">
+                                <button type="submit" class="btn btn-info">
+                                    <i class="fas fa-save me-2"></i>
+                                    Create Course
+                                </button>
+                                <a href="@Url.Action("Courses")" class="btn btn-secondary">
+                                    <i class="fas fa-times me-2"></i>
+                                    Cancel
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header bg-warning text-dark">
+                <h6 class="mb-0">
+                    <i class="fas fa-lightbulb me-2"></i>
+                    Course Guidelines
+                </h6>
+            </div>
+            <div class="card-body">
+                <ul class="list-unstyled">
+                    <li class="mb-2">
+                        <i class="fas fa-check text-success me-2"></i>
+                        Use unique course codes
+                    </li>
+                    <li class="mb-2">
+                        <i class="fas fa-check text-success me-2"></i>
+                        Assign qualified teachers
+                    </li>
+                    <li class="mb-2">
+                        <i class="fas fa-check text-success me-2"></i>
+                        Set appropriate credit hours
+                    </li>
+                    <li class="mb-2">
+                        <i class="fas fa-check text-success me-2"></i>
+                        Provide clear descriptions
+                    </li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="card mt-3">
+            <div class="card-header bg-success text-white">
+                <h6 class="mb-0">
+                    <i class="fas fa-users me-2"></i>
+                    Available Teachers
+                </h6>
+            </div>
+            <div class="card-body">
+                @if (ViewBag.Teachers != null)
+                {
+                    <small class="text-muted">
+                        @((ViewBag.Teachers as List<StudentManagementSystem.Models.Teacher>).Count) teachers available for assignment
+                    </small>
+                }
+                else
+                {
+                    <small class="text-warning">No teachers available. Please create teachers first.</small>
+                }
+            </div>
+        </div>
+    </div>
+</div>

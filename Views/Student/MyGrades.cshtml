@@ -1,0 +1,130 @@
+@model IEnumerable<StudentManagementSystem.Models.Grade>
+@{
+    ViewData["Title"] = "My Grades";
+}
+
+<div class="row mb-4">
+    <div class="col-12">
+        <h1 class="page-title">
+            <i class="fas fa-chart-line me-3"></i>
+            My Grades
+        </h1>
+        <p class="text-muted">Track your academic performance and assessment results</p>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        @if (Model.Any())
+        {
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Course</th>
+                            <th>Assignment</th>
+                            <th>Type</th>
+                            <th>Score</th>
+                            <th>Percentage</th>
+                            <th>Grade</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var grade in Model)
+                        {
+                            var percentage = Math.Round((grade.Score / grade.MaxScore) * 100, 2);
+                            var gradeClass = percentage >= 90 ? "success" : percentage >= 80 ? "info" : percentage >= 70 ? "warning" : "danger";
+                            var gradeLetter = percentage >= 90 ? "A" : percentage >= 80 ? "B" : percentage >= 70 ? "C" : percentage >= 60 ? "D" : "F";
+                            
+                            <tr>
+                                <td>
+                                    <div class="fw-bold">@grade.Course.CourseName</div>
+                                    <small class="text-muted">@grade.Course.CourseCode</small>
+                                </td>
+                                <td>@grade.AssignmentName</td>
+                                <td>
+                                    <span class="badge bg-secondary">@grade.AssignmentType</span>
+                                </td>
+                                <td>@grade.Score / @grade.MaxScore</td>
+                                <td>
+                                    <div class="progress" style="height: 20px;">
+                                        <div class="progress-bar bg-@gradeClass" role="progressbar" style="width: @percentage%" aria-valuenow="@percentage" aria-valuemin="0" aria-valuemax="100">
+                                            @percentage%
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="badge bg-@gradeClass fs-6">@gradeLetter</span>
+                                </td>
+                                <td>@grade.DateRecorded.ToString("MMM dd, yyyy")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <div class="text-center py-5">
+                <i class="fas fa-chart-line fa-3x text-muted mb-3"></i>
+                <h4 class="text-muted">No Grades Available</h4>
+                <p class="text-muted">You don't have any grades recorded yet.</p>
+            </div>
+        }
+    </div>
+</div>
+
+@if (Model.Any())
+{
+    <div class="row mt-4">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h6 class="mb-0">Grade Summary</h6>
+                </div>
+                <div class="card-body">
+                    @{
+                        var totalGrades = Model.Count();
+                        var averagePercentage = Model.Average(g => (g.Score / g.MaxScore) * 100);
+                    }
+                    <div class="row text-center">
+                        <div class="col-6">
+                            <h4 class="text-primary">@totalGrades</h4>
+                            <small class="text-muted">Total Assessments</small>
+                        </div>
+                        <div class="col-6">
+                            <h4 class="text-success">@Math.Round(averagePercentage, 2)%</h4>
+                            <small class="text-muted">Average Score</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header bg-success text-white">
+                    <h6 class="mb-0">Performance by Type</h6>
+                </div>
+                <div class="card-body">
+                    @{
+                        var gradesByType = Model.GroupBy(g => g.AssignmentType).Select(g => new { Type = g.Key, Average = g.Average(x => (x.Score / x.MaxScore) * 100) });
+                    }
+                    @foreach (var typeGrade in gradesByType)
+                    {
+                        <div class="mb-2">
+                            <div class="d-flex justify-content-between">
+                                <span>@typeGrade.Type</span>
+                                <span>@Math.Round(typeGrade.Average, 1)%</span>
+                            </div>
+                            <div class="progress" style="height: 8px;">
+                                <div class="progress-bar" style="width: @typeGrade.Average%"></div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+}
